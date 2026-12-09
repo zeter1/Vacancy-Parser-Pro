@@ -2,8 +2,6 @@
 
 # Vacancy Parser Pro
 
-![Vacancy Parser Pro — ZeTer](docs/branding/zeter-portfolio.svg)
-
 **ZeTer** · [Portfolio](https://github.com/zeter1/zeter1) · [Website](https://dkoles.com/) · [Releases (check status)](https://github.com/zeter1/Vacancy-Parser-Pro/releases) · [Changelog](CHANGELOG.md)
 
 **Vacancy Parser Pro** is a Python/Tkinter desktop application that searches for vacancies across several sources at once. It collects results, applies local filters, removes duplicates, shows per-source statistics, and exports vacancies to Excel.
