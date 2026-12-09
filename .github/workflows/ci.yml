@@ -3,12 +3,8 @@ name: CI
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "**/*.md"
   pull_request:
     branches: [main]
-    paths-ignore:
-      - "**/*.md"
   workflow_dispatch:
 
 permissions:
@@ -36,7 +32,7 @@ jobs:
           cache-dependency-path: requirements.txt
 
       - name: Install dependencies
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt "coverage==7.13.4"
 
       - name: Compile Python sources
         run: python -m compileall -q .
@@ -44,11 +40,22 @@ jobs:
       - name: Import application modules
         run: python -c "import job_scraper, vacancy_gui, vacancy_parser"
 
-      - name: Run unit tests
-        run: python -m unittest discover -s tests -v
+      - name: Run unit tests with coverage
+        run: python -m coverage run --source=. -m unittest discover -s tests -v
 
-      - name: Run source self-test
-        run: python vacancy_parser.py --self-test
+      - name: Run source self-test with coverage
+        run: python -m coverage run --source=. --append vacancy_parser.py --self-test
+
+      - name: Generate Cobertura report
+        run: python -m coverage xml --include="job_scraper.py,problem_logging.py,vacancy_gui.py,vacancy_parser.py"
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: zeter-coverage
+          path: coverage.xml
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Build and verify full Windows distribution
         if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[package]'))
