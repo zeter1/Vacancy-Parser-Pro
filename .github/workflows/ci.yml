@@ -41,10 +41,10 @@ jobs:
         run: python -c "import job_scraper, vacancy_gui, vacancy_parser"
 
       - name: Run unit tests with coverage
-        run: python -m coverage run --source=. -m unittest discover -s tests -v
+        run: python -m coverage run --branch --source=. -m unittest discover -s tests -v
 
       - name: Run source self-test with coverage
-        run: python -m coverage run --source=. --append vacancy_parser.py --self-test
+        run: python -m coverage run --branch --source=. --append vacancy_parser.py --self-test
 
       - name: Generate Cobertura report
         run: python -m coverage xml --include="job_scraper.py,problem_logging.py,vacancy_gui.py,vacancy_parser.py"
