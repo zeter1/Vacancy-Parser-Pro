@@ -149,7 +149,7 @@ No open-source license has been selected yet. The source code is available for p
 
 **Язык / Language:** [Русский](README.md#контакты-для-связи-с-разработчиком) · **English**
 
-- [zeter11@gmail.com](mailto:zeter11@gmail.com)
+- `zeter11@gmail.com`
 - [https://t.me/zeter1](https://t.me/zeter1)
 - [https://www.linkedin.com/in/zeter/](https://www.linkedin.com/in/zeter/)
 - [https://www.facebook.com/zeter1](https://www.facebook.com/zeter1)
